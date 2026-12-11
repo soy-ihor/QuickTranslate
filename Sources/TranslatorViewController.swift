@@ -2,6 +2,8 @@ import AppKit
 import Translation
 
 final class TranslatorViewController: NSViewController, NSTextViewDelegate {
+    static let glassInsets = NSEdgeInsets(top: 12, left: 24, bottom: 36, right: 24)
+
     var onClose: (() -> Void)?
     var onResize: ((NSSize) -> Void)?
 
@@ -105,7 +107,18 @@ final class TranslatorViewController: NSViewController, NSTextViewDelegate {
             stack.topAnchor.constraint(equalTo: glass.topAnchor),
             stack.bottomAnchor.constraint(equalTo: glass.bottomAnchor),
         ])
-        view = glass
+
+        let root = NSView()
+        let insets = Self.glassInsets
+        glass.translatesAutoresizingMaskIntoConstraints = false
+        root.addSubview(glass)
+        NSLayoutConstraint.activate([
+            glass.leadingAnchor.constraint(equalTo: root.leadingAnchor, constant: insets.left),
+            glass.trailingAnchor.constraint(equalTo: root.trailingAnchor, constant: -insets.right),
+            glass.topAnchor.constraint(equalTo: root.topAnchor, constant: insets.top),
+            glass.bottomAnchor.constraint(equalTo: root.bottomAnchor, constant: -insets.bottom),
+        ])
+        view = root
 
         fill(with: [Languages.source, Languages.target])
         setOutput("")
