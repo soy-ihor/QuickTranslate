@@ -24,6 +24,21 @@ final class TranslatorViewController: NSViewController, NSTextViewDelegate {
     private let copyButton = NSButton()
     private let clearButton = NSButton()
     private let outputCard = RoundedFillView(cornerRadius: 16)
+
+    private static let translationColor = NSColor(name: nil) { appearance in
+        let accent = NSColor.controlAccentColor.usingColorSpace(.sRGB) ?? .systemBlue
+        return isDark(appearance)
+            ? accent.blended(withFraction: 0.55, of: .white) ?? accent
+            : accent.blended(withFraction: 0.2, of: .black) ?? accent
+    }
+
+    private static let translationCardColor = NSColor(name: nil) { appearance in
+        isDark(appearance) ? NSColor.black.withAlphaComponent(0.3) : .quaternarySystemFill
+    }
+
+    private static func isDark(_ appearance: NSAppearance) -> Bool {
+        appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+    }
     private var inputHeight: NSLayoutConstraint!
     private var outputHeight: NSLayoutConstraint!
     private var inputView: NSTextView { inputScroll.documentView as! NSTextView }
@@ -55,7 +70,7 @@ final class TranslatorViewController: NSViewController, NSTextViewDelegate {
         configure(inputView, editable: true, inset: 12)
         configure(outputView, editable: false, inset: 0)
         outputView.font = .systemFont(ofSize: 14, weight: .medium)
-        outputView.textColor = .controlAccentColor
+        outputView.textColor = Self.translationColor
         inputView.delegate = self
 
         setUpSmallGlassButton(clearButton, symbol: "xmark", toolTip: "Clear", action: #selector(clearInput))
@@ -340,7 +355,7 @@ final class TranslatorViewController: NSViewController, NSTextViewDelegate {
     private func setOutput(_ text: String) {
         outputView.string = text
         copyButton.isEnabled = !text.isEmpty
-        outputCard.fillColor = text.isEmpty ? .quinarySystemFill : .quaternarySystemFill
+        outputCard.fillColor = text.isEmpty ? .quinarySystemFill : Self.translationCardColor
         contentDidChange()
     }
 
