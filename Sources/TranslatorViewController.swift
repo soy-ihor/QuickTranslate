@@ -53,6 +53,7 @@ final class TranslatorViewController: NSViewController, NSTextViewDelegate {
 
         configure(inputView, editable: true, inset: 12)
         configure(outputView, editable: false, inset: 0)
+        outputView.font = .systemFont(ofSize: 14, weight: .medium)
         inputView.delegate = self
 
         setUpSmallGlassButton(clearButton, symbol: "xmark", toolTip: "Clear", action: #selector(clearInput))
@@ -68,6 +69,7 @@ final class TranslatorViewController: NSViewController, NSTextViewDelegate {
         outputRow.distribution = .fill
         outputRow.spacing = 8
         let outputCard = RoundedFillView(cornerRadius: 16)
+        outputCard.fillColor = .controlAccentColor.withAlphaComponent(0.12)
         outputCard.addSubview(outputRow)
         outputRow.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([

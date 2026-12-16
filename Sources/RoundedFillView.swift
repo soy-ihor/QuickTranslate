@@ -1,6 +1,10 @@
 import AppKit
 
 final class RoundedFillView: NSView {
+    var fillColor: NSColor = .quaternarySystemFill {
+        didSet { needsDisplay = true }
+    }
+
     init(cornerRadius: CGFloat) {
         super.init(frame: .zero)
         wantsLayer = true
@@ -15,6 +19,6 @@ final class RoundedFillView: NSView {
     override var wantsUpdateLayer: Bool { true }
 
     override func updateLayer() {
-        layer?.backgroundColor = NSColor.quaternarySystemFill.cgColor
+        layer?.backgroundColor = fillColor.cgColor
     }
 }
