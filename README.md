@@ -7,7 +7,10 @@
 A tiny macOS menu bar translator. Press a shortcut, type, and the translation shows up as you type. It uses Apple's built-in translation with the languages you have downloaded, so everything stays on your Mac.
 
 <p align="center">
-  <img src="docs/panel.png" width="440" alt="QuickTranslate panel">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panel-dark.png">
+    <img src="docs/panel.png" width="440" alt="QuickTranslate panel">
+  </picture>
 </p>
 <p align="center">
   <img src="docs/menu.png" width="300" alt="QuickTranslate menu">

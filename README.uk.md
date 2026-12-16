@@ -7,7 +7,10 @@
 Маленький перекладач для верхнього меню macOS. Натискаєш хоткей, пишеш текст, і переклад з'являється одразу під час набору. Програма використовує вбудований перекладач Apple із завантаженими мовами, тож текст не залишає твій Mac.
 
 <p align="center">
-  <img src="docs/panel.png" width="440" alt="Панель QuickTranslate">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panel-dark.png">
+    <img src="docs/panel.png" width="440" alt="Панель QuickTranslate">
+  </picture>
 </p>
 <p align="center">
   <img src="docs/menu.png" width="300" alt="Меню QuickTranslate">
